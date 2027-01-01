@@ -17,10 +17,10 @@ export function ProjectsTable({ projects }: { projects: DashboardProject[] }) {
         <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
           <tr>
             <th scope="col" className="px-4 py-3 font-semibold">Application</th>
-            <th scope="col" className="hidden px-4 py-3 font-semibold lg:table-cell">Framework</th>
+            <th scope="col" className="hidden px-4 py-3 font-semibold 2xl:table-cell">Framework</th>
             <th scope="col" className="hidden px-4 py-3 font-semibold sm:table-cell">Statut</th>
             <th scope="col" className="hidden px-4 py-3 font-semibold md:table-cell">Domaine</th>
-            <th scope="col" className="hidden px-4 py-3 font-semibold xl:table-cell">Dernier déploiement</th>
+            <th scope="col" className="hidden px-4 py-3 font-semibold xl:table-cell">Déployé</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
@@ -55,7 +55,7 @@ export function ProjectsTable({ projects }: { projects: DashboardProject[] }) {
                     </div>
                   </div>
                 </td>
-                <td className="hidden px-4 py-3 text-muted-foreground lg:table-cell">
+                <td className="hidden px-4 py-3 text-muted-foreground 2xl:table-cell">
                   {project.framework ? frameworkLabel(project.framework) : '—'}
                 </td>
                 <td className="hidden px-4 py-3 sm:table-cell">

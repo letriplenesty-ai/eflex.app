@@ -7,19 +7,15 @@ import { prisma } from '@/lib/prisma'
 import { billingSummary } from '@/lib/billing'
 import { computeNextSteps } from '@/lib/next-steps'
 import { LiveRefresh } from '@/components/live-refresh'
-import { ActivityFeed, AttentionList, OverviewStrip, RecentPreviews } from '@/components/dashboard/overview'
+import { ActivityFeed, AttentionList, OverviewCard, RecentPreviews } from '@/components/dashboard/overview'
 import { DashboardOnboarding } from '@/components/dashboard/onboarding'
 import { NextStepsCard } from '@/components/dashboard/next-steps-card'
 import { LinkButton } from '@/components/link-button'
 import { ProjectsExplorer } from '@/components/dashboard/projects-explorer'
+import { cn } from '@/lib/utils'
 
 export const metadata = { title: 'Projets' }
 export const dynamic = 'force-dynamic'
-
-function greeting(date = new Date()): string {
-  const hour = Number(new Intl.DateTimeFormat('fr-FR', { hour: 'numeric', hour12: false, timeZone: 'Europe/Paris' }).format(date))
-  return hour >= 18 || hour < 5 ? 'Bonsoir' : 'Bonjour'
-}
 
 export default async function DashboardPage() {
   const session = await getSession()
@@ -41,9 +37,9 @@ export default async function DashboardPage() {
     prisma.projectDomain.count({ where: { project: { organizationId: org.organizationId }, verifiedAt: { not: null } } }),
     prisma.deployment.count({ where: { project: { organizationId: org.organizationId }, status: 'live' } }),
   ])
-  const firstName = session.user.name.split(' ')[0]
   const organizationName = organization?.name ?? 'cette organisation'
   const hasProjects = data.summary.total > 0
+  const hasAttention = data.attention.length > 0
 
   const hasVerifiedDomain = verifiedDomainCount > 0 || data.projects.some((p) => p.tlsValid === true && p.domain)
   const nextSteps = hasProjects
@@ -69,14 +65,14 @@ export default async function DashboardPage() {
       <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 flex-col gap-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-balance">
-            {greeting()}, {firstName}
+            Projets
           </h1>
           <p className="text-sm text-muted-foreground">
             {!hasProjects
               ? `Aucun projet dans ${organizationName} pour l’instant.`
               : data.summary.needsAttention > 0
                 ? `${data.summary.needsAttention} élément${data.summary.needsAttention > 1 ? 's demandent' : ' demande'} votre attention dans ${organizationName}.`
-                : `Tous les projets de ${organizationName} sont en ordre.`}
+                : `Tout est en ordre dans ${organizationName}.`}
           </p>
         </div>
         {/* Sans projet, l'accueil de démarrage porte déjà l'action principale. */}
@@ -90,27 +86,30 @@ export default async function DashboardPage() {
 
       {hasProjects ? (
         <>
-          {/* L'action avant l'information : alertes, puis projets, puis chiffres. */}
-          {data.attention.length > 0 && <AttentionList items={data.attention} canManage={canManage} />}
-
-          {/* `grid-cols-1` (= minmax(0, 1fr)) sous xl : sans définition de colonne, la piste implicite est
-              `auto` et les enfants prennent la largeur minimale de leur contenu, ce qui fait déborder la
-              page sur téléphone et tablette. */}
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-            <ProjectsExplorer
-              projects={data.projects}
-              canManage={canManage}
-              initialSort={data.summary.needsAttention > 0 ? 'status' : 'recent'}
-            />
-            <aside className="xl:sticky xl:top-28 xl:self-start">
-              <ActivityFeed items={data.activity} grouped limit={8} />
-            </aside>
+          {/* Les projets occupent la place principale. Ordre du document (et du téléphone) : alertes, projets, puis
+              repères ; sur grand écran, alertes et repères forment la colonne de gauche.
+              `grid-cols-1` (= minmax(0, 1fr)) sous xl : sans définition de colonne, la piste implicite est `auto`
+              et fait déborder la page sur téléphone et tablette. */}
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[18rem_minmax(0,1fr)] xl:grid-rows-[auto_1fr]">
+            {hasAttention && (
+              <div className="min-w-0 xl:col-start-1 xl:row-start-1">
+                <AttentionList items={data.attention} canManage={canManage} />
+              </div>
+            )}
+            <div className="min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+              <ProjectsExplorer
+                projects={data.projects}
+                canManage={canManage}
+                initialSort={data.summary.needsAttention > 0 ? 'status' : 'recent'}
+              />
+            </div>
+            <div className={cn('min-w-0 space-y-6 xl:col-start-1', hasAttention ? 'xl:row-start-2' : 'xl:row-span-2 xl:row-start-1')}>
+              <OverviewCard data={data} />
+              {nextSteps.length > 0 && <NextStepsCard steps={nextSteps} />}
+              <RecentPreviews previews={data.previews} />
+              <ActivityFeed items={data.activity} grouped limit={5} />
+            </div>
           </div>
-
-          <RecentPreviews previews={data.previews} />
-          <OverviewStrip data={data} />
-
-          {nextSteps.length > 0 && <NextStepsCard steps={nextSteps} />}
         </>
       ) : (
         <DashboardOnboarding organizationName={organizationName} canManage={canManage} />

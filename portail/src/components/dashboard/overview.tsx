@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import { Activity, ArrowRight, CircleAlert, CircleCheck, ExternalLink, Gauge, GitPullRequest, Layers, Loader2, Rocket, ShieldAlert } from 'lucide-react'
-import { StatusDot } from '@/components/dashboard/status-pill'
+import { ArrowRight, CircleAlert, CircleCheck, ExternalLink, Gauge, GitPullRequest, Loader2, ShieldAlert } from 'lucide-react'
 import { relativeTime } from '@/lib/relative-time'
 import { statusInfo } from '@/lib/project-status'
 import type { DashboardData } from '@/lib/dashboard-data'
@@ -44,69 +43,29 @@ function DeploySparkbars({ series }: { series: DashboardData['series'] }) {
   )
 }
 
-/** Bandeau de chiffres utiles : chaque chiffre répond à une question qu'on se pose vraiment. */
-export function OverviewStrip({ data }: { data: DashboardData }) {
-  const { summary, successRate, finishedInWindow, deploymentsInWindow, series, windowDays, activity } = data
+/** Repères des derniers jours : trois chiffres et une frise, sans carte par chiffre. */
+export function OverviewCard({ data }: { data: DashboardData }) {
+  const { summary, successRate, finishedInWindow, deploymentsInWindow, series, windowDays } = data
   // Un pourcentage calculé sur 1 ou 2 déploiements trompe (1 échec sur 1 = « 0 % ») : on le masque sous le seuil.
   const reliableRate = successRate !== null && finishedInWindow >= MIN_RELIABLE_FINISHED ? successRate : null
-  const last = activity.find((item): item is Extract<DashboardData['activity'][number], { kind: 'deployment' }> => item.kind === 'deployment') ?? null
+  const rows = [
+    { label: 'Projets en ligne', value: `${summary.live} / ${summary.total}` },
+    { label: 'Déploiements', value: String(deploymentsInWindow) },
+    { label: 'Déploiements réussis', value: reliableRate === null ? 'Trop peu de données' : `${reliableRate} %` },
+  ]
   return (
-    <div className="space-y-2">
-    <section aria-label="Aperçu" className="grid overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-2 lg:grid-cols-4 [&>*]:border-border [&>*:not(:last-child)]:border-b sm:[&>*:nth-child(odd)]:border-r lg:[&>*]:border-b-0 lg:[&>*:not(:last-child)]:border-r">
-      <div className="p-4">
-        <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><Layers className="h-3.5 w-3.5" aria-hidden="true" />Projets en ligne</p>
-        <p className="mt-1 font-display text-2xl font-bold tabular-nums">
-          {summary.live}
-          <span className="text-base font-semibold text-muted-foreground"> / {summary.total}</span>
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          {summary.needsAttention === 0 ? 'Rien à signaler' : `${summary.needsAttention} à regarder`}
-        </p>
-      </div>
-      <div className="p-4">
-        <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><Rocket className="h-3.5 w-3.5" aria-hidden="true" />Déploiements · {windowDays} j</p>
-        <p className="mt-1 font-display text-2xl font-bold tabular-nums">{deploymentsInWindow}</p>
-        <DeploySparkbars series={series} />
-      </div>
-      <div className="p-4">
-        <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><CircleCheck className="h-3.5 w-3.5" aria-hidden="true" />Réussite · {windowDays} j</p>
-        <p className="mt-1 font-display text-2xl font-bold tabular-nums">{reliableRate === null ? '—' : `${reliableRate} %`}</p>
-        {reliableRate !== null ? (
-          <>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-destructive/20" role="img" aria-label={`${reliableRate} % de déploiements réussis`}>
-              <div className="h-full rounded-full bg-success" style={{ width: `${reliableRate}%` }} />
-            </div>
-            <p className="mt-2 text-xs text-muted-foreground">Sur {finishedInWindow} déploiements terminés.</p>
-          </>
-        ) : finishedInWindow === 0 ? (
-          <p className="mt-3 text-xs text-muted-foreground">Aucun déploiement terminé sur la période.</p>
-        ) : (
-          <p className="mt-3 text-xs text-muted-foreground">
-            Trop peu de déploiements terminés ({finishedInWindow}) pour un taux fiable.
-          </p>
-        )}
-      </div>
-      <div className="min-w-0 p-4">
-        <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><Activity className="h-3.5 w-3.5" aria-hidden="true" />Dernier déploiement</p>
-        {last ? (
-          <>
-            <p className="mt-1 flex min-w-0 items-center gap-2">
-              <StatusDot status={last.status} />
-              <Link href={`/dashboard/projects/${last.projectId}`} className="truncate font-display text-lg font-bold hover:underline">{last.projectName}</Link>
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {statusInfo(last.status).label} · <time dateTime={last.createdAt} suppressHydrationWarning>{relativeTime(last.createdAt)}</time>
-            </p>
-          </>
-        ) : (
-          <p className="mt-1 text-sm text-muted-foreground">Aucun pour l&apos;instant</p>
-        )}
-      </div>
+    <section aria-labelledby="overview-title" className="rounded-xl border border-border bg-card p-4">
+      <h2 id="overview-title" className="text-sm font-semibold">{windowDays} derniers jours</h2>
+      <dl className="mt-3 space-y-2 text-sm">
+        {rows.map((row) => (
+          <div key={row.label} className="flex items-baseline justify-between gap-3">
+            <dt className="text-muted-foreground">{row.label}</dt>
+            <dd className="text-right font-medium tabular-nums">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <DeploySparkbars series={series} />
     </section>
-    <p className="text-xs text-muted-foreground">
-      Sur les {windowDays} derniers jours. Le taux de réussite ne compte que les déploiements terminés (réussis ou en échec).
-    </p>
-    </div>
   )
 }
 
@@ -115,13 +74,10 @@ export function AttentionList({ items, canManage }: { items: DashboardData['atte
   return (
     <section aria-labelledby="attention-title" className="overflow-hidden rounded-xl border border-border bg-card">
       <div className="border-b border-border px-4 py-2.5">
-        <h2 id="attention-title" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="attention-title" className="flex items-center gap-2 text-sm font-semibold">
           À regarder
           <span className="rounded-full bg-muted px-1.5 text-xs font-medium tabular-nums text-muted-foreground">{items.length}</span>
         </h2>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Déploiements, certificats et quota nécessitant une action. Un échec corrigé par un déploiement réussi plus récent n’apparaît pas.
-        </p>
       </div>
       {items.length === 0 ? (
         <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -147,11 +103,11 @@ export function AttentionList({ items, canManage }: { items: DashboardData['atte
             return (
               <li key={`cert-${item.projectId}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
                 <ShieldAlert className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
-                <p className="min-w-0 flex-[1_1_14rem] text-sm">
+                <p className="min-w-0 flex-[1_1_calc(100%-2rem)] text-sm">
                   <span className="font-semibold">{item.name}</span>
                   <span className="text-muted-foreground"> : {expired ? 'certificat HTTPS expiré' : 'certificat HTTPS à renouveler bientôt'}</span>
                 </p>
-                <Link href={`/dashboard/projects/${item.projectId}`} className="ml-7 inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline sm:ml-0 sm:min-h-0">
+                <Link href={`/dashboard/projects/${item.projectId}`} className="ml-7 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline">
                   Voir le projet <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /><span className="sr-only"> {item.name}</span>
                 </Link>
               </li>
@@ -162,11 +118,11 @@ export function AttentionList({ items, canManage }: { items: DashboardData['atte
             return (
               <li key="quota" className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3">
                 <Gauge className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
-                <p className="min-w-0 flex-[1_1_14rem] text-sm">
+                <p className="min-w-0 flex-[1_1_calc(100%-2rem)] text-sm">
                   <span className="font-semibold">Quota d’applications</span>
                   <span className="text-muted-foreground"> : {item.used} sur {item.limit} utilisées ({pct} %)</span>
                 </p>
-                <Link href="/dashboard/organization" className="ml-7 inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline sm:ml-0 sm:min-h-0">
+                <Link href="/dashboard/organization" className="ml-7 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline">
                   Gérer l’abonnement <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </li>
@@ -181,7 +137,7 @@ export function AttentionList({ items, canManage }: { items: DashboardData['atte
               ) : (
                 <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-warning motion-reduce:animate-none" aria-hidden="true" />
               )}
-              <div className="min-w-0 flex-[1_1_14rem]">
+              <div className="min-w-0 flex-[1_1_calc(100%-2rem)]">
                 <p className="text-sm">
                   <span className="font-semibold">{item.name}</span>
                   <span className="text-muted-foreground">
@@ -210,7 +166,7 @@ export function AttentionList({ items, canManage }: { items: DashboardData['atte
               </div>
               <Link
                 href={`/dashboard/projects/${item.projectId}?tab=deployments`}
-                className="ml-7 inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline sm:ml-0 sm:min-h-0"
+                className="ml-7 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
                 {failed ? 'Voir les journaux' : 'Suivre'}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -231,7 +187,7 @@ export function RecentPreviews({ previews }: { previews: DashboardData['previews
   return (
     <section aria-labelledby="recent-previews-title" className="overflow-hidden rounded-xl border border-border bg-card">
       <div className="border-b border-border px-4 py-2.5">
-        <h2 id="recent-previews-title" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="recent-previews-title" className="flex items-center gap-2 text-sm font-semibold">
           <GitPullRequest className="h-3.5 w-3.5" aria-hidden="true" />
           Aperçus récents
           <span className="rounded-full bg-muted px-1.5 text-xs font-medium tabular-nums text-muted-foreground">{previews.length}</span>
