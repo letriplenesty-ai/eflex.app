@@ -81,7 +81,7 @@ async function main() {
   if (!existingDeployment) {
     await prisma.deployment.createMany({
       data: [
-        { projectId: project.id, commitSha: 'abcdef1234567890', status: 'live' },
+        { projectId: project.id, commitSha: 'abcdef1234567890', status: 'live', commitMessage: 'feat: page contact' },
         { projectId: project.id, commitSha: '1234567890abcdef', status: 'failed', logsSummary: 'La commande build a échoué : module introuvable.' },
       ],
     })
@@ -94,7 +94,7 @@ async function main() {
       name: 'Projet en cours',
       slug: 'projet-en-cours',
       deployments: [
-        { commitSha: '7f3a1c9d00000000', status: 'deploying', coolifyBuildId: 'e2e-1', createdAt: minutesAgo(1) },
+        { commitSha: '7f3a1c9d00000000', status: 'deploying', commitMessage: 'feat: ajoute les témoignages clients sur la page d’accueil', coolifyBuildId: 'e2e-1', createdAt: minutesAgo(1) },
         { commitSha: '1b90e42d00000000', status: 'failed', coolifyBuildId: 'e2e-2', createdAt: minutesAgo(90) },
         { commitSha: 'c04d7a8d00000000', status: 'live', coolifyBuildId: 'e2e-3', createdAt: minutesAgo(300) },
       ],
@@ -103,7 +103,7 @@ async function main() {
       name: 'Projet en échec',
       slug: 'projet-en-echec',
       deployments: [
-        { commitSha: '9e1f2b3d00000000', status: 'failed', coolifyBuildId: 'e2e-4', createdAt: minutesAgo(5) },
+        { commitSha: '9e1f2b3d00000000', status: 'failed', commitMessage: 'fix: lecture des variables au démarrage', coolifyBuildId: 'e2e-4', createdAt: minutesAgo(5) },
       ],
     },
   ]

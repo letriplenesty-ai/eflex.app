@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { ArrowUpRight, GitBranch, GitCommitHorizontal, MessageSquareText, ShieldAlert, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, GitCommitHorizontal, ShieldAlert, ShieldCheck } from 'lucide-react'
 import { GithubMark as Github } from '@/components/icons/github-mark'
 import { FrameworkIcon } from '@/components/framework-icon'
 import { StatusPill } from '@/components/dashboard/status-pill'
-import { frameworkLabel } from '@/lib/frameworks'
 import { relativeTime } from '@/lib/relative-time'
 import { repoLabel } from '@/lib/repo'
 import type { DashboardProject } from '@/lib/dashboard-data'
@@ -65,7 +64,7 @@ export function ProjectCard({ project }: { project: DashboardProject }) {
             : 'border-border',
       )}
     >
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
         <FrameworkTile framework={project.framework} name={project.name} />
         <div className="min-w-0">
           <h3 className="flex items-center gap-2 truncate text-sm font-semibold leading-5">
@@ -108,44 +107,29 @@ export function ProjectCard({ project }: { project: DashboardProject }) {
             <p className="text-[13px] leading-5 text-muted-foreground">Pas encore de domaine</p>
           )}
         </div>
+        <DeployHistory history={project.history} className="mt-1" />
       </div>
 
-      <span className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground/80">
-        <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span className="truncate">{repoLabel(project.repoUrl)}</span>
-      </span>
-      {project.lastCommitMessage ? (
-        <p
-          className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground"
-          title={project.lastCommitMessage}
-        >
-          <MessageSquareText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="min-w-0 truncate">{project.lastCommitMessage}</span>
+      <div className="min-w-0 space-y-1 text-[13px] leading-5">
+        <p className="flex min-w-0 items-center gap-1.5 font-medium" title={project.lastCommitMessage ?? undefined}>
+          <GitCommitHorizontal className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="min-w-0 truncate">
+            {project.lastCommitMessage ?? (project.lastCommit ? `Commit ${project.lastCommit}` : 'Pas encore déployé')}
+          </span>
         </p>
-      ) : null}
+        <p className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
+          <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 truncate">{repoLabel(project.repoUrl)}</span>
+        </p>
+      </div>
 
-      {/* Le pied de carte passe à la ligne au lieu de se chevaucher : la frise ne recouvre jamais le commit. */}
-      <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-2 border-t border-border pt-3">
+      <div className="mt-auto flex items-center justify-between gap-2">
         <StatusPill status={project.lastStatus} />
-        <p className="flex min-w-0 flex-1 basis-32 items-center gap-1.5 overflow-hidden text-xs text-muted-foreground">
-          {project.lastAt ? (
-            <>
-              <time dateTime={project.lastAt} suppressHydrationWarning className="shrink-0">{relativeTime(project.lastAt)}</time>
-              <span aria-hidden="true">·</span>
-              <GitBranch className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="min-w-0 truncate font-mono">{project.branch}</span>
-              {project.lastCommit && (
-                <span className="hidden shrink-0 items-center gap-1 sm:inline-flex">
-                  <GitCommitHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="font-mono">{project.lastCommit}</span>
-                </span>
-              )}
-            </>
-          ) : (
-            <span className="truncate">{project.framework ? frameworkLabel(project.framework) : 'Stack inconnue'}</span>
-          )}
-        </p>
-        <DeployHistory history={project.history} className="ml-auto shrink-0" />
+        {project.lastAt && (
+          <time dateTime={project.lastAt} suppressHydrationWarning className="truncate text-xs text-muted-foreground">
+            {relativeTime(project.lastAt)}
+          </time>
+        )}
       </div>
     </article>
   )

@@ -142,11 +142,6 @@ export function DashboardShell({
     collapsedPref === null ? 'md:max-lg:hidden' : collapsed ? 'md:hidden' : '',
   )
 
-  const sectionTitleClass = cn(
-    'px-3 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground',
-    collapsedPref === null ? 'md:max-lg:hidden' : collapsed ? 'md:hidden' : '',
-  )
-
   const resources = useMemo(
     () => [{ href: '/dashboard/support', label: 'Support', icon: LifeBuoy }],
     [],
@@ -172,7 +167,6 @@ export function DashboardShell({
 
         <div className={cn('border-b border-border p-2', collapsedPref === null ? 'md:max-lg:hidden' : collapsed ? 'md:hidden' : '')}>
           <OrgSwitcher className="w-full" />
-          {billing && <PlanWidget billing={billing} className="mt-2 w-full" />}
         </div>
         <div className={cn('hidden border-b border-border p-2', collapsedPref === null ? 'md:max-lg:flex md:max-lg:justify-center' : collapsed ? 'md:flex md:justify-center' : '')}>
           <Link
@@ -206,8 +200,7 @@ export function DashboardShell({
             })}
           </ul>
 
-          <p className={sectionTitleClass}>Ressources</p>
-          <ul className="flex flex-col gap-1">
+          <ul aria-label="Aide" className="mt-3 flex flex-col gap-1 border-t border-border pt-3">
             {resources.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
               const Icon = item.icon
@@ -229,6 +222,11 @@ export function DashboardShell({
         </nav>
 
         <div className={cn('mt-auto border-t border-border p-2', collapsedPref === null ? 'md:max-lg:flex md:max-lg:flex-col md:max-lg:items-center' : collapsed ? 'md:flex md:flex-col md:items-center' : '')}>
+          {billing && (
+            <div className={cn('mb-2', collapsedPref === null ? 'md:max-lg:hidden' : collapsed ? 'md:hidden' : '')}>
+              <PlanWidget billing={billing} className="w-full" />
+            </div>
+          )}
           <div className={cn('mb-1 px-1', collapsedPref === null ? 'md:max-lg:hidden' : collapsed ? 'md:hidden' : '')}>
             <PlatformStatusIndicator />
           </div>
@@ -262,7 +260,7 @@ export function DashboardShell({
             </Link>
             <OrgSwitcher className="min-w-0 max-w-[42vw] sm:max-w-xs md:hidden" />
 
-            <div className="hidden min-w-0 flex-1 md:block md:max-w-md">
+            <div className="hidden min-w-0 flex-1 md:block md:max-w-xs">
               <CommandPalette className="w-full sm:w-full" />
             </div>
 
