@@ -75,12 +75,12 @@ export function ProjectsExplorer({
   const filtered = query.trim() !== '' || filter !== 'all'
 
   return (
-    <section aria-labelledby="projects-title" className="space-y-3">
+    <section aria-labelledby="projects-title" className="flex flex-col gap-3">
       <h2 id="projects-title" className="sr-only">Liste des projets</h2>
 
       {/* Une seule ligne d'outils : chercher, filtrer, trier, changer de vue. */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="relative min-w-0 sm:flex-1">
+      <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+        <div className="relative min-w-0 lg:flex-1">
           <label htmlFor={searchId} className="sr-only">Rechercher un projet</label>
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input
@@ -106,7 +106,7 @@ export function ProjectsExplorer({
             id={filterId}
             value={filter}
             onChange={(e) => setFilter(e.target.value as ProjectFilter)}
-            className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-card px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none [@media(pointer:coarse)]:h-11"
+            className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-card px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:flex-none [@media(pointer:coarse)]:h-11"
           >
             {PROJECT_FILTERS.map((item) => (
               <option key={item.id} value={item.id}>{item.label} ({counts[item.id]})</option>
@@ -117,7 +117,7 @@ export function ProjectsExplorer({
             id={sortId}
             value={sort}
             onChange={(e) => setSort(e.target.value as ProjectSort)}
-            className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-card px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none [@media(pointer:coarse)]:h-11"
+            className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-card px-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:flex-none [@media(pointer:coarse)]:h-11"
           >
             {PROJECT_SORTS.map((item) => (
               <option key={item.id} value={item.id}>{item.label}</option>
