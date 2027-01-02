@@ -152,7 +152,8 @@ describe('analyzeGitHubRepo', () => {
     expect(detection.framework).toBe('laravel')
     // Option A (ADR-0020) : plan Laravel mono-service auto-déployable par défaut.
     expect(detection.plan?.deployability).toBe('single-service-generated')
-    expect(detection.plan?.services).toBeUndefined()
+    // Le planificateur est déclaré à titre informatif : le plan reste mono-service.
+    expect(Object.keys(detection.plan?.services ?? {})).toEqual(['scheduler'])
     expect(detection.plan?.port).toBe(8000)
     expect(detection.plan?.start).toContain('php artisan serve')
     expect(detection.alternatives.map((p) => p.framework)).toContain('vite')
