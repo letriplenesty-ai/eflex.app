@@ -237,7 +237,7 @@ export function BillingCard() {
           sandbox: Boolean(body.sandbox),
           partnerId: body.reference,
           data: { reference: body.reference },
-          callback: `${window.location.origin}/dashboard/organization?billing=kkiapay`,
+          callback: `${window.location.origin}/dashboard/abonnement?billing=kkiapay`,
         })
       }
     } catch (error) {
@@ -268,11 +268,8 @@ export function BillingCard() {
           <div>
             <h2 className="flex items-center gap-2 font-semibold">
               <CreditCard className="h-4 w-4 text-primary" aria-hidden="true" />
-              Abonnement
+              Votre plan
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Plan effectif de l’organisation, limites et demande de changement.
-            </p>
           </div>
           <Badge variant={tone}>
             {STATUS_LABEL[data.phase] ?? data.phase}
@@ -371,20 +368,6 @@ export function BillingCard() {
             <p className="text-xs text-muted-foreground">
               Domaines personnalisés : {data.limits.customDomains} par projet.
             </p>
-            <p className="text-xs text-muted-foreground">
-              Projets réels : <span className="font-medium tabular-nums">{data.usage.projects}</span>.
-            </p>
-            {data.executionResources && (
-              <div className="rounded-md border border-border bg-background p-2 text-xs text-muted-foreground">
-                <p className="font-medium text-foreground">Ressources d’exécution</p>
-                <p className="mt-0.5">{data.executionResources.summary}</p>
-                <p className="mt-1">
-                  CPU / mémoire / disque par application : non imposés par le plan pour le moment (profil commun). En cas de
-                  dépassement des ressources de l’hébergement, ralentissements, arrêt OOM ou erreurs disque sont possibles selon
-                  la configuration de l’infra.
-                </p>
-              </div>
-            )}
           </div>
         </div>
 
@@ -469,7 +452,7 @@ export function BillingCard() {
 
         {payments.length > 0 && (
           <section aria-labelledby="payments-title" className="space-y-2">
-            <h3 id="payments-title" className="text-sm font-semibold">Paiements récents</h3>
+            <h3 id="payments-title" className="text-sm font-semibold">Paiements et factures</h3>
             <ul className="divide-y divide-border rounded-lg border border-border">
               {payments.slice(0, 5).map((payment) => {
                 const status = PAYMENT_STATUS[payment.status] ?? { label: payment.status, tone: 'muted' as const }

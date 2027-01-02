@@ -30,7 +30,7 @@ export function PlanWidget({ billing, className }: { billing: BillingLite; class
 
   return (
     <Link
-      href="/dashboard/organization"
+      href="/dashboard/abonnement"
       className={cn(
         'flex min-w-0 flex-col gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         billing.blocked && 'border-destructive/40',

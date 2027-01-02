@@ -139,7 +139,15 @@ function QuotaBar({ used, limit, label }: { used: number; limit: number; label: 
   )
 }
 
-export function UsageView({ projects, quota }: { projects: UsageProject[]; quota?: UsageQuotaSummary }) {
+export function UsageView({
+  projects,
+  quota,
+  showQuota = true,
+}: {
+  projects: UsageProject[]
+  quota?: UsageQuotaSummary
+  showQuota?: boolean
+}) {
   const targets = useMemo(
     () =>
       projects.flatMap((project) =>
@@ -201,20 +209,7 @@ export function UsageView({ projects, quota }: { projects: UsageProject[]; quota
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-balance">Utilisation</h1>
-          <p className="max-w-2xl text-sm text-muted-foreground">
-            Quotas de votre organisation et mesures CPU/mémoire en direct quand l’hébergement les expose.
-          </p>
-        </div>
-        <Button type="button" variant="outline" size="sm" onClick={() => void refresh()} loading={loading}>
-          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-          Actualiser
-        </Button>
-      </header>
-
-      {quota && (
+      {quota && showQuota && (
         <section aria-labelledby="usage-quota-title" className="rounded-xl border border-border bg-card p-4 sm:p-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <h2 id="usage-quota-title" className="flex items-center gap-2 text-sm font-semibold">
@@ -269,15 +264,23 @@ export function UsageView({ projects, quota }: { projects: UsageProject[]; quota
       )}
 
       <section aria-labelledby="usage-apps-title" className="rounded-xl border border-border bg-card">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border px-4 py-4 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-4 sm:px-5">
           <div>
-            <h2 id="usage-apps-title" className="text-sm font-semibold">Applications</h2>
+            <h2 id="usage-apps-title" className="text-sm font-semibold">Utilisation des applications</h2>
             <p className="mt-1 text-xs text-muted-foreground">
               Mesure instantanée CPU / mémoire
               {sampledAt ? ` · ${new Date(sampledAt).toLocaleString('fr-FR')}` : ''}
             </p>
           </div>
-          <p className="text-xs text-muted-foreground tabular-nums">{targets.length} déployée{targets.length > 1 ? 's' : ''}</p>
+          <div className="flex items-center gap-3">
+            <p className="text-xs text-muted-foreground tabular-nums">{targets.length} déployée{targets.length > 1 ? 's' : ''}</p>
+            {targets.length > 0 && (
+              <Button type="button" variant="outline" size="sm" onClick={() => void refresh()} loading={loading}>
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                Actualiser
+              </Button>
+            )}
+          </div>
         </div>
 
         {targets.length === 0 ? (

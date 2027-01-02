@@ -119,7 +119,7 @@ abonnements, même si l'échéance est ancienne. Un administrateur peut les fair
 - Types (`portail/src/lib/notifications.ts`) :
   - `billing.grace_started` — « Abonnement … : paiement en retard » ;
   - `billing.grace_ended` — « Abonnement … : période de grâce terminée ».
-- Lien : `/dashboard/organization` (Équipe → Abonnement).
+- Lien : `/dashboard/abonnement` (Abonnement).
 - Aucun montant, secret, jeton ou valeur de variable n'est inclus.
 
 ## 5. Exploitation

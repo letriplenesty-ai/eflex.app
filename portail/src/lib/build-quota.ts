@@ -60,7 +60,7 @@ export async function assertBuildQuota(
       body: status.blocked
         ? `${status.used}/${status.limit} déploiements ce mois. Les nouveaux déploiements sont bloqués jusqu'au mois prochain ou changement d'offre.`
         : `${status.used}/${status.limit} déploiements ce mois (${status.percent} %). Les nouveaux déploiements seront bloqués au-delà du quota.`,
-      href: '/dashboard/organization',
+      href: '/dashboard/abonnement',
       organizationId,
       dedupeKey: `build-quota:${organizationId}:${month}:${status.blocked ? 'blocked' : '80'}`,
     }).catch(() => {})

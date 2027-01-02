@@ -11,6 +11,7 @@ export type PaletteIcon =
   | 'domains'
   | 'deployments'
   | 'team'
+  | 'billing'
   | 'invite'
   | 'notifications'
   | 'project'
@@ -47,6 +48,7 @@ export const PALETTE_ACTIONS: readonly PaletteItem[] = [
   { id: 'activity', label: 'Activité', hint: 'Tous les déploiements', href: '/dashboard/activity', group: 'Actions', icon: 'activity' },
   { id: 'team', label: 'Équipe', hint: 'Membres et invitations', href: '/dashboard/organization', group: 'Actions', icon: 'team' },
   { id: 'invite', label: 'Inviter un membre', hint: 'Depuis la page Équipe', href: '/dashboard/organization', group: 'Actions', icon: 'invite' },
+  { id: 'billing', label: 'Abonnement', hint: 'Plan, factures et utilisation', href: '/dashboard/abonnement', group: 'Actions', icon: 'billing' },
   { id: 'notifications', label: 'Notifications', hint: 'Et préférences', href: '/dashboard/notifications', group: 'Actions', icon: 'notifications' },
 ]
 

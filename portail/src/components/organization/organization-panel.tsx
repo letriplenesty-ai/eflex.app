@@ -9,7 +9,6 @@ import {
   ORGANIZATION_ROLE_CAPABILITIES,
   ORGANIZATION_ROLE_DESCRIPTION,
   ORGANIZATION_ROLES,
-  canManageBilling,
   canManageMembers,
   organizationActionImpact,
   organizationRoleLabel,
@@ -22,7 +21,6 @@ import { Badge } from '@/components/ui/badge'
 import { useEvents } from '@/hooks/events-provider'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { PageHeader } from '@/components/page-header'
-import { BillingCard } from '@/components/organization/billing-card'
 import { AccompanimentCard } from '@/components/organization/accompaniment-card'
 
 const invitationDate = new Intl.DateTimeFormat('fr-FR', {
@@ -266,20 +264,6 @@ export function OrganizationPanel({
           </dl>
         </CardContent>
       </Card>
-
-      {canManageBilling(myRole) ? (
-        <BillingCard />
-      ) : (
-        <Card>
-          <CardHeader>
-            <h2 className="font-semibold">Facturation</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              La facturation est réservée au propriétaire, aux administrateurs et au rôle facturation. Un
-              propriétaire peut vous y donner accès sans vous confier la gestion des projets.
-            </p>
-          </CardHeader>
-        </Card>
-      )}
 
       <Card>
         <CardHeader>

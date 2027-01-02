@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Activity, Bell, CornerDownLeft, Database, FolderKanban, Globe, Plus, Rocket, ScrollText, Search, UserPlus, Users } from 'lucide-react'
+import { Activity, Bell, CornerDownLeft, CreditCard, Database, FolderKanban, Globe, Plus, Rocket, ScrollText, Search, UserPlus, Users } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
   buildProjectItems,
@@ -22,6 +22,7 @@ const ICONS: Record<PaletteIcon, React.ComponentType<{ className?: string }>> = 
   domains: Globe,
   deployments: Rocket,
   team: Users,
+  billing: CreditCard,
   invite: UserPlus,
   notifications: Bell,
   project: FolderKanban,

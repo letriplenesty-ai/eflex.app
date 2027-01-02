@@ -62,7 +62,10 @@ async function recentTeamActivity(organizationId: string): Promise<TeamActivity[
   })
 }
 
-export default async function OrganizationPage() {
+export default async function OrganizationPage({ searchParams }: { searchParams: Promise<{ billing?: string }> }) {
+  // Retour de paiement lancé avant le déplacement de l'abonnement sur sa propre page.
+  const { billing } = await searchParams
+  if (billing) redirect(`/dashboard/abonnement?billing=${encodeURIComponent(billing)}`)
   const session = await getSession()
   if (!session?.user) redirect('/login')
   const org = await resolveOrganization(session)

@@ -139,7 +139,7 @@ async function createFedapayTransaction(
       description: `EFLEX — ${plan.label}`,
       amount: amountFcfa,
       currency: { iso: 'XOF' },
-      callback_url: `${portalUrl()}/dashboard/organization?billing=fedapay`,
+      callback_url: `${portalUrl()}/dashboard/abonnement?billing=fedapay`,
       custom_metadata: { reference, plan: plan.id },
       customer: {
         email: customer.email,
