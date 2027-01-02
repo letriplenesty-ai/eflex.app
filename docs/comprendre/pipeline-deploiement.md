@@ -35,4 +35,4 @@ EFLEX transforme un dépôt en application déployée à travers un pipeline con
 - Aucune compatibilité universelle pour tous les projets détectés.
 - Aucune restauration automatique implicite pour tous les types de données.
 
-Pour les comportements détaillés, voir [États de déploiement](/reference/etats-deploiement/) et [Détection du dépôt](/comprendre/detection/).
+Pour les comportements détaillés, voir [États de déploiement](../reference/etats-deploiement.md) et [Détection du dépôt](detection.md).

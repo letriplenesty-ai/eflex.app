@@ -19,7 +19,7 @@ Oui, avec sélection de l'application à déployer. Le multi-applications par pr
 ## Déploiement
 
 **Mon déploiement échoue, que faire ?**
-Consultez les [journaux](/guides/journaux-et-redeploiement/) et le [dépannage](/guides/depannage/). Vérifiez les variables d'environnement requises et relancez un déploiement.
+Consultez les [journaux](../guides/journaux-et-redeploiement.md) et le [dépannage](../guides/depannage.md). Vérifiez les variables d'environnement requises et relancez un déploiement.
 
 **Les variables d'environnement sont-elles visibles après enregistrement ?**
 Non, elles sont chiffrées et ne sont jamais réaffichées en clair.

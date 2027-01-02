@@ -13,7 +13,7 @@ Ce guide décrit le parcours standard pour mettre une application en ligne sur E
 - Un dépôt Git contenant votre application.
 - Un projet détectable par EFLEX, ou un `Dockerfile` / un fichier Compose fourni par le dépôt.
 
-Si votre dépôt est sur GitHub, commencez par [Connecter GitHub](/demarrer/connecter-github/).
+Si votre dépôt est sur GitHub, commencez par [Connecter GitHub](connecter-github.md).
 
 ## 1. Créer le projet
 
@@ -42,7 +42,7 @@ Ajoutez les variables nécessaires avant le premier déploiement : clés API, UR
 - Elles ne sont pas réaffichées en clair après enregistrement.
 - Elles ne doivent pas être commitées dans le dépôt.
 
-Voir [Variables d’environnement](/reference/variables-environnement/).
+Voir [Variables d’environnement](../reference/variables-environnement.md).
 
 ## 4. Lancer le déploiement
 
@@ -54,7 +54,7 @@ queued → analyzing → provisioning → building → deploying → live
 
 En cas de problème, l’état passe à `failed`. Vous pouvez aussi annuler un déploiement en cours.
 
-Voir [États de déploiement](/reference/etats-deploiement/).
+Voir [États de déploiement](../reference/etats-deploiement.md).
 
 ## 5. Vérifier l’application
 
@@ -67,7 +67,7 @@ Une fois l’application en ligne :
 
 ## Si le déploiement échoue
 
-Consultez d’abord les [journaux et le redéploiement](/guides/journaux-et-redeploiement/), puis le guide [Dépannage](/guides/depannage/).
+Consultez d’abord les [journaux et le redéploiement](../guides/journaux-et-redeploiement.md), puis le guide [Dépannage](../guides/depannage.md).
 
 :::caution[Compatibilité]
 La détection automatique aide à démarrer rapidement, mais elle ne garantit pas que tous les projets fonctionnent sans ajustement. Pour les cas complexes, utilisez un `Dockerfile`, un fichier Compose ou un `eflex.json`.
