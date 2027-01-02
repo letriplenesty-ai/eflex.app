@@ -47,4 +47,4 @@ Si une application échoue après configuration :
 2. Vérifiez les noms exacts, y compris la casse.
 3. Vérifiez les valeurs et les espaces superflus.
 4. Relancez un déploiement.
-5. Consultez les [journaux](/guides/journaux-et-redeploiement/).
+5. Consultez les [journaux](../guides/journaux-et-redeploiement.md).

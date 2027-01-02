@@ -37,7 +37,6 @@ const ROUTE_MANIFEST: Record<string, RouteClass> = {
   '/admin/coolify/servers': 'admin',
   '/admin/coolify/servers/[uuid]': 'admin',
   '/admin/coolify/vulnerabilities': 'admin',
-  '/admin/registry': 'admin',
   '/admin/env-integrity': 'admin',
   '/admin/impersonation/stop': 'admin',
   '/admin/infrastructure/check': 'admin',

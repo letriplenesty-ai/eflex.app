@@ -17,12 +17,12 @@ En cas de doute, l'état observé dans le code et les tests actuels prévaut sur
 | Besoin | Document |
 |---|---|
 | Vue d'ensemble du dépôt et commandes | [README](../README.md), [AGENTS.md](../AGENTS.md) |
-| Documentation CLI eflex-cli | [eflex-cli/installation.md](/eflex-cli/installation.md) |
+| Documentation CLI eflex-cli | [eflex-cli/installation.md](eflex-cli/installation.md) |
 | Comprendre l'architecture produit | [Référentiel E-FLEX](architecture/eflex/README.md) |
 | Ce qui est réellement livré | [Matrice des capacités](architecture/eflex/20-capability-matrix.md) |
 | Ordre de réalisation | [Roadmap E-FLEX](architecture/eflex/19-roadmap.md) |
 | Décisions d'architecture | [Index des ADR](adr/README.md) |
-| Types de projets détectés | [reference/frameworks.md](/reference/frameworks/) |
+| Types de projets détectés | [reference/frameworks.md](reference/frameworks.md) |
 | Développement / production | [DEV.md](../DEV.md), [PROD.md](../PROD.md) |
 | Historique des versions | [CHANGELOG](../CHANGELOG.md) |
 | Politique de sécurité | [SECURITY.md](../SECURITY.md) |

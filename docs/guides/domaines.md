@@ -45,4 +45,4 @@ EFLEX ne gère pas la zone DNS de votre registrar. La création des enregistreme
 - Le nombre de domaines personnalisés par projet est limité selon la configuration du projet/forfait.
 - Le certificat HTTPS est géré automatiquement pour les domaines pris en charge.
 
-Si la vérification échoue, consultez [Dépannage](/guides/depannage/).
+Si la vérification échoue, consultez [Dépannage](depannage.md).
