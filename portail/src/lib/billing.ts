@@ -65,7 +65,7 @@ const dateFr = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
 
 export function pastDueMessage(graceUntil: Date | null): string {
   const until = graceUntil ? ` La période de grâce s’est terminée le ${dateFr.format(graceUntil)}.` : ''
-  return `Le paiement de l’abonnement est en retard.${until} La création de projets et les nouveaux déploiements sont bloqués ; les applications déjà en ligne et vos données restent actives. Régularisez le paiement depuis Équipe → Abonnement pour réactiver l’organisation.`
+  return `Le paiement de l’abonnement est en retard.${until} La création de projets et les nouveaux déploiements sont bloqués ; les applications déjà en ligne et vos données restent actives. Régularisez le paiement depuis la page Abonnement pour réactiver l’organisation.`
 }
 
 /** Limites appliquées : plan, puis dérive temporaire accordée par un administrateur. */
@@ -331,9 +331,9 @@ export async function billingSummary(organizationId: string): Promise<BillingSum
 /** Message d'invitation au plan supérieur, commun aux quotas projets et membres. */
 export function upgradeMessage(plan: Plan, resource: string, limit: number): string {
   if (plan.id === 'free') {
-    return `Le plan ${plan.label} est limité à ${limit} ${resource}. Choisissez un plan supérieur dans Équipe → Abonnement pour continuer.`
+    return `Le plan ${plan.label} est limité à ${limit} ${resource}. Choisissez un plan supérieur sur la page Abonnement pour continuer.`
   }
-  return `Le plan ${plan.label} est limité à ${limit} ${resource}. Passez à un plan supérieur dans Équipe → Abonnement pour continuer.`
+  return `Le plan ${plan.label} est limité à ${limit} ${resource}. Passez à un plan supérieur sur la page Abonnement pour continuer.`
 }
 
 /**
@@ -352,8 +352,8 @@ export function appQuotaMessage(
   const usedLabel = used > 1 ? 'utilisées' : 'utilisée'
   const upgrade =
     plan.id === 'free'
-      ? 'Choisissez un plan supérieur dans Équipe → Abonnement pour continuer.'
-      : 'Passez à un plan supérieur dans Équipe → Abonnement pour continuer.'
+      ? 'Choisissez un plan supérieur sur la page Abonnement pour continuer.'
+      : 'Passez à un plan supérieur sur la page Abonnement pour continuer.'
   return `Cette création ajoute ${added} application${plural} ; le plan ${plan.label} en autorise ${limit} (${used} déjà ${usedLabel}). ${upgrade}`
 }
 

@@ -201,7 +201,7 @@ function BillingBannerContent({ message }: { message: string }) {
         <p className="mt-0.5 text-muted-foreground">{message}</p>
       </div>
       <Link
-        href="/dashboard/organization"
+        href="/dashboard/abonnement"
         className="inline-flex min-h-9 shrink-0 items-center rounded-md border border-border bg-background px-3 text-xs font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="Gérer l’abonnement de l’organisation"
       >

@@ -136,7 +136,7 @@ describe('deployment-diagnosis', () => {
     })
     expect(d).toEqual({
       cause: "La construction ou l'exécution semble avoir manqué de mémoire.",
-      action: { label: 'Voir le plan', href: '/dashboard/organization' },
+      action: { label: 'Voir le plan', href: '/dashboard/abonnement' },
     })
   })
 

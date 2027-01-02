@@ -13,7 +13,8 @@ describe('activeDashboardTab', () => {
     expect(activeDashboardTab('/dashboard/domains')).toBe('domains')
     expect(activeDashboardTab('/dashboard/deployments')).toBe('deployments')
     expect(activeDashboardTab('/dashboard/activity')).toBe('activity')
-    expect(activeDashboardTab('/dashboard/usage')).toBe('usage')
+    expect(activeDashboardTab('/dashboard/abonnement')).toBe('billing')
+    expect(activeDashboardTab('/dashboard/usage')).toBe('billing')
     expect(activeDashboardTab('/dashboard/organization')).toBe('team')
     expect(activeDashboardTab('/dashboard/notifications')).toBe('notifications')
     expect(activeDashboardTab('/dashboard/settings')).toBe('settings')
@@ -54,8 +55,8 @@ describe('DASHBOARD_TABS', () => {
       'domains',
       'deployments',
       'activity',
-      'usage',
       'team',
+      'billing',
       'settings',
     ])
     expect(new Set(DASHBOARD_TABS.map((tab) => tab.href)).size).toBe(DASHBOARD_TABS.length)
@@ -75,8 +76,8 @@ describe('visibleDashboardTabs', () => {
       'data',
       'domains',
       'activity',
-      'usage',
       'team',
+      'billing',
       'settings',
     ])
   })
@@ -87,7 +88,7 @@ describe('visibleDashboardTabs', () => {
 
   it('affiche la flotte dès 2 projets, même au plan gratuit', () => {
     const keys = visibleDashboardTabs({ projectCount: 2, planId: 'free' }).map((t) => t.key)
-    expect(keys).toEqual(['projects', 'data', 'domains', 'deployments', 'activity', 'usage', 'team', 'settings'])
+    expect(keys).toEqual(['projects', 'data', 'domains', 'deployments', 'activity', 'team', 'billing', 'settings'])
   })
 
   it('affiche la flotte aux plans pro et agency même avec un seul projet', () => {
@@ -110,7 +111,7 @@ describe('splitMobileTabs', () => {
   it('affiche tout sans « Plus » quand tout tient dans la barre', () => {
     const tabs = visibleDashboardTabs({ projectCount: 0, planId: 'free' })
     const { primary, overflow } = splitMobileTabs(tabs)
-    expect(primary.map((t) => t.key)).toEqual(['projects', 'activity', 'usage', 'team', 'settings'])
+    expect(primary.map((t) => t.key)).toEqual(['projects', 'activity', 'team', 'billing', 'settings'])
     expect(overflow).toEqual([])
   })
 
@@ -118,7 +119,7 @@ describe('splitMobileTabs', () => {
     const tabs = visibleDashboardTabs({ projectCount: 3, planId: 'free' })
     const { primary, overflow } = splitMobileTabs(tabs)
     expect(primary.map((t) => t.key)).toEqual(['projects', 'data', 'domains', 'deployments'])
-    expect(overflow.map((t) => t.key)).toEqual(['activity', 'usage', 'team', 'settings'])
+    expect(overflow.map((t) => t.key)).toEqual(['activity', 'team', 'billing', 'settings'])
     expect(primary).toHaveLength(4)
     expect(overflow).toHaveLength(4)
   })

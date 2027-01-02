@@ -205,7 +205,7 @@ const DASHBOARD_PAGES = [
   '/dashboard/settings',
   '/dashboard/activity',
   '/dashboard/support',
-  '/dashboard/usage',
+  '/dashboard/abonnement',
 ]
 
 const ADMIN_PAGES = [

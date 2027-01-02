@@ -12,7 +12,7 @@ Rendre explicites, de manière factuelle, les limites de ressources d’exécuti
 - **Plans et quotas facturés** : les plans (`Découverte`, `Starter`, `Pro`, `Agence`) définissent des quotas organisationnels (applications, membres, domaines). Source : `portail/src/lib/plans.ts`, `portail/src/lib/billing.ts`.
 - **Profil d’exécution** : tous les plans partagent actuellement le **même profil d’hébergement**. Source de vérité : `portail/src/lib/execution-resources.ts` (`executionResourcesForPlan`, exposé via `billingSummary().executionResources`).
 - **Limites CPU/mémoire/disque par application** : **aucune limite dédiée n’est imposée par le plan dans la plateforme**. Le portail ne configure pas de quotas CPU/mémoire/disque différenciés par plan lors du déploiement.
-- **Mesures observées** : la page Utilisation (`/dashboard/usage`) affiche des échantillons **instantanés** de CPU et de mémoire quand l’hébergement (Coolify) les expose, ainsi que les compteurs/quota connus en base. Stockage et bande passante ne sont pas mesurés (aucune source documentée) ; aucune valeur n’est affichée sans source.
+- **Mesures observées** : la page Abonnement (`/dashboard/abonnement`) affiche des échantillons **instantanés** de CPU et de mémoire quand l’hébergement (Coolify) les expose, ainsi que les compteurs/quota connus en base. Stockage et bande passante ne sont pas mesurés (aucune source documentée) ; aucune valeur n’est affichée sans source.
 - **Statut d’application** : `perPlanExecutionEnforced` / `enforcement` indiquent qu’aucune application de limites par plan n’est en place (`not_enforced`).
 
 ## Comportement en cas de dépassement des ressources (factuel)
@@ -27,7 +27,7 @@ Ces comportements sont décrits comme des possibilités dépendantes de l’infr
 
 ## Où l’information est exposée
 
-- **UI** : page `/dashboard/usage` (section « Ressources d’exécution », sources/unités, mesures instantanées) et carte Abonnement de `/dashboard/organization` (rappel du profil d’exécution).
+- **UI** : page `/dashboard/abonnement` (section « Ressources d’exécution », sources/unités, mesures instantanées) et carte « Votre plan » de la même page.
 - **API** : `GET /api/billing/summary` inclut `executionResources` et `perPlanExecutionEnforced` (dérivés du plan effectif).
 - **Code** : `portail/src/lib/execution-resources.ts` (profil factuel), `portail/src/lib/billing.ts` (`billingSummary`), `portail/src/components/dashboard/usage-view.tsx`, `portail/src/components/organization/billing-card.tsx`.
 

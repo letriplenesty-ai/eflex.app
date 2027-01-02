@@ -122,7 +122,7 @@ export function AttentionList({ items, canManage }: { items: DashboardData['atte
                   <span className="font-semibold">Quota d’applications</span>
                   <span className="text-muted-foreground"> : {item.used} sur {item.limit} utilisées ({pct} %)</span>
                 </p>
-                <Link href="/dashboard/organization" className="ml-7 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline">
+                <Link href="/dashboard/abonnement" className="ml-7 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline">
                   Gérer l’abonnement <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </li>

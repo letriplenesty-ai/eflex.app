@@ -20,7 +20,7 @@ export function UsageTile() {
         </p>
       </div>
       <Link
-        href="/dashboard/usage"
+        href="/dashboard/abonnement"
         className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Voir le détail de l’utilisation

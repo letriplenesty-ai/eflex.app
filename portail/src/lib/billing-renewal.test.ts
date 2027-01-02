@@ -200,7 +200,7 @@ describe('renewalNotification', () => {
     expect(content.title).toMatch(/paiement en retard/i)
     expect(content.body).toMatch(/Régularisez/)
     expect(content.dedupeKey).toBe(`billing:grace-start:${decision.periodKey}`)
-    expect(BILLING_NOTIFICATION_HREF).toBe('/dashboard/organization')
+    expect(BILLING_NOTIFICATION_HREF).toBe('/dashboard/abonnement')
   })
 })
 
@@ -224,7 +224,7 @@ describe('runBillingMaintenance', () => {
     expect(sent).toHaveLength(1)
     expect(sent[0]!.type).toBe('billing.grace_started')
     expect(sent[0]!.userIds).toEqual(['owner-1', 'admin-1', 'billing-1'])
-    expect(sent[0]!.href).toBe('/dashboard/organization')
+    expect(sent[0]!.href).toBe('/dashboard/abonnement')
     expect(sent[0]!.dedupeKey).toBe(`billing:grace-start:${updates[0]!.subscription.id}:${periodEnd.toISOString()}`)
 
     expect(published).toHaveLength(1)

@@ -34,7 +34,7 @@ export const BILLING_MAINTENANCE_INTERVAL_MS = 6 * 60 * 60 * 1000
 export const PENDING_PAYMENT_TTL_MS = 24 * 60 * 60 * 1000
 
 /** Chemin interne proposé dans les notifications de facturation. */
-export const BILLING_NOTIFICATION_HREF = '/dashboard/organization'
+export const BILLING_NOTIFICATION_HREF = '/dashboard/abonnement'
 
 /** Champs strictement nécessaires pour décider du sort d'un abonnement. */
 export interface SubscriptionSnapshot {
@@ -242,7 +242,7 @@ export function renewalNotification(
         `Le paiement de votre abonnement ${plan.label} n’a pas été reçu` +
         `${periodEnd ? ` avant le ${periodEnd}` : ''}. ` +
         `Vos avantages sont maintenus${graceEnd ? ` jusqu’au ${graceEnd}` : ' pendant 7 jours'}. ` +
-        'Régularisez le paiement depuis Équipe → Abonnement : passé ce délai, la création de projets et les nouveaux déploiements seront bloqués. ' +
+        'Régularisez le paiement depuis la page Abonnement : passé ce délai, la création de projets et les nouveaux déploiements seront bloqués. ' +
         'Vos applications en ligne et vos données restent intactes.',
       dedupeKey: `billing:grace-start:${decision.periodKey}`,
     }
@@ -255,7 +255,7 @@ export function renewalNotification(
       `La période de grâce s’est terminée${graceEnd ? ` le ${graceEnd}` : ''} sans régularisation. ` +
       'La création de projets et les nouveaux déploiements sont bloqués ; ' +
       'vos applications en ligne et vos données restent intactes. ' +
-      'Régularisez le paiement depuis Équipe → Abonnement pour réactiver l’organisation.',
+      'Régularisez le paiement depuis la page Abonnement pour réactiver l’organisation.',
     dedupeKey: `billing:grace-end:${decision.periodKey}`,
   }
 }

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Activity, Bell, ChevronsLeft, ChevronsRight, Database, FolderKanban, Gauge, Globe, LifeBuoy, Plus, Rocket, Settings, Users, X, type LucideIcon } from 'lucide-react'
+import { Activity, Bell, ChevronsLeft, ChevronsRight, CreditCard, Database, FolderKanban, Globe, LifeBuoy, Plus, Rocket, Settings, Users, X, type LucideIcon } from 'lucide-react'
 import { OrgSwitcher } from '@/components/org-switcher'
 import { NotificationBell } from '@/components/notification-bell'
 import { CommandPalette } from '@/components/command-palette'
@@ -21,8 +21,8 @@ const TAB_ICONS: Record<DashboardTabKey, LucideIcon> = {
   domains: Globe,
   deployments: Rocket,
   activity: Activity,
-  usage: Gauge,
   team: Users,
+  billing: CreditCard,
   notifications: Bell,
   settings: Settings,
 }
@@ -168,17 +168,6 @@ export function DashboardShell({
         <div className={cn('border-b border-border p-2', collapsedPref === null ? 'md:max-lg:hidden' : collapsed ? 'md:hidden' : '')}>
           <OrgSwitcher className="w-full" />
         </div>
-        <div className={cn('hidden border-b border-border p-2', collapsedPref === null ? 'md:max-lg:flex md:max-lg:justify-center' : collapsed ? 'md:flex md:justify-center' : '')}>
-          <Link
-            href="/dashboard/organization"
-            title="Organisation et abonnement"
-            aria-label="Organisation et abonnement"
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Users className="h-5 w-5" aria-hidden="true" />
-          </Link>
-        </div>
-
         <nav aria-label="Navigation principale" className="flex-1 overflow-y-auto p-2">
           <ul className="flex flex-col gap-1">
             {tabs.map((tab) => {

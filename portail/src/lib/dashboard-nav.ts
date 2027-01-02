@@ -13,8 +13,8 @@ export type DashboardTabKey =
   | 'domains'
   | 'deployments'
   | 'activity'
-  | 'usage'
   | 'team'
+  | 'billing'
   | 'notifications'
   | 'settings'
 
@@ -34,8 +34,8 @@ export const DASHBOARD_TABS: readonly DashboardTab[] = [
   { key: 'domains', label: 'Domaines', href: '/dashboard/domains' },
   { key: 'deployments', label: 'Déploiements', href: '/dashboard/deployments' },
   { key: 'activity', label: 'Activité', href: '/dashboard/activity' },
-  { key: 'usage', label: 'Utilisation', href: '/dashboard/usage' },
   { key: 'team', label: 'Équipe', href: '/dashboard/organization' },
+  { key: 'billing', label: 'Abonnement', href: '/dashboard/abonnement' },
   { key: 'settings', label: 'Paramètres', href: '/dashboard/settings' },
 ]
 
@@ -109,7 +109,7 @@ export function activeDashboardTab(pathname: string): DashboardTabKey | null {
   if (inSection(path, '/dashboard/domains')) return 'domains'
   if (inSection(path, '/dashboard/deployments')) return 'deployments'
   if (inSection(path, '/dashboard/activity')) return 'activity'
-  if (inSection(path, '/dashboard/usage')) return 'usage'
+  if (inSection(path, '/dashboard/abonnement') || inSection(path, '/dashboard/usage')) return 'billing'
   if (inSection(path, '/dashboard/organization')) return 'team'
   if (inSection(path, '/dashboard/notifications')) return 'notifications'
   if (inSection(path, '/dashboard/settings')) return 'settings'
